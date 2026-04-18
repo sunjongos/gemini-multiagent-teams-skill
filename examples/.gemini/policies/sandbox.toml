@@ -1,0 +1,12 @@
+# Policy file mapping agent actions to security rules
+[workspace]
+# Restrict the default agent's filesystem access
+allow_file_read = ["src/**", "public/**", "package.json", "SKILL.md"]
+allow_file_write = ["src/components/**", "src/pages/**", "src/styles/**"]
+
+# Terminal command restrictions to prevent destructive actions
+restrict_commands = [
+  "rm -rf /*",
+  "sudo *",
+  "git push --force"
+]
